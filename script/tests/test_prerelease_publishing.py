@@ -13,7 +13,7 @@ spec = importlib.util.spec_from_file_location('prerelease', SCRIPT / 'publish-no
 prerelease = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prerelease)
 
-REPO = 'ar4ft/ned'
+REPO = 'arafkt/ned'
 COMMIT = 'a' * 40
 RUN_URL = f'https://github.com/{REPO}/actions/runs/123'
 
