@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-FORK = 'ar4ft/ned'
+FORK = 'arafkt/ned'
 UPSTREAM = 'zed-industries/zed'
 
 

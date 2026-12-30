@@ -2,7 +2,7 @@ use anyhow::{Context as _, Result, ensure};
 use semver::Version;
 use serde::Deserialize;
 
-pub const REPOSITORY: &str = "ar4ft/ned";
+pub const REPOSITORY: &str = "arafkt/ned";
 pub const BUNDLE_ID: &str = "io.github.ar4ft.ZedNoAI";
 pub const VERSION: Option<&str> = option_env!("ZED_NO_AI_RELEASE_VERSION");
 pub const TEAM_ID: Option<&str> = option_env!("ZED_NO_AI_TEAM_ID");
@@ -79,8 +79,8 @@ mod tests {
     use super::*;
     fn release() -> serde_json::Value {
         serde_json::json!({"tag_name":"v1.0.1","draft":false,"prerelease":false,"assets":[
-            {"name":"ned-arm64.dmg","browser_download_url":"https://github.com/ar4ft/ned/releases/download/v1.0.1/ned-arm64.dmg"},
-            {"name":"ned-x86_64.dmg","browser_download_url":"https://github.com/ar4ft/ned/releases/download/v1.0.1/ned-x86_64.dmg"}
+            {"name":"ned-arm64.dmg","browser_download_url":"https://github.com/arafkt/ned/releases/download/v1.0.1/ned-arm64.dmg"},
+            {"name":"ned-x86_64.dmg","browser_download_url":"https://github.com/arafkt/ned/releases/download/v1.0.1/ned-x86_64.dmg"}
         ]})
     }
     #[test]
@@ -98,6 +98,9 @@ mod tests {
         let mut old_repository = release();
         old_repository["assets"][0]["browser_download_url"] =
             "https://github.com/ar4ft/zed-no-ai/releases/download/v1.0.1/ned-arm64.dmg".into();
+        let mut retired_namespace = release();
+        retired_namespace["assets"][0]["browser_download_url"] =
+            "https://github.com/ar4ft/ned/releases/download/v1.0.1/ned-arm64.dmg".into();
         let mut draft = release();
         draft["draft"] = true.into();
         let mut prerelease = release();
@@ -109,6 +112,7 @@ mod tests {
         for value in [
             unsafe_url,
             old_repository,
+            retired_namespace,
             draft,
             prerelease,
             missing,

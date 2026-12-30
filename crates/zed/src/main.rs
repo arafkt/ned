@@ -195,7 +195,7 @@ fn main() {
         unsafe {
             std::env::set_var(
                 "ZED_UPDATE_EXPLANATION",
-                "Install a signed release from github.com/ar4ft/ned/releases for automatic updates.",
+                "Install a signed release from github.com/arafkt/ned/releases for automatic updates.",
             );
         }
     }

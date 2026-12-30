@@ -1,13 +1,13 @@
 # Code Search with agentgrep
 
-Code Search is an optional, dockable panel built into Ned. Install the normal **agx** command from [agentgrep](https://github.com/ar4ft/agentgrep); no separate Mac application, extension adapter, account, or model is needed. Use a Ned build containing this integration.
+Code Search is an optional, dockable panel built into Ned. Install the normal **agx** command from [agentgrep](https://github.com/arafkt/agentgrep); no separate Mac application, extension adapter, account, or model is needed. Use a Ned build containing this integration.
 
 ## Install agx
 
-Agentgrep must support restricted editor protocol v1 and result schema 2 (available since 0.3.0). On Apple Silicon and Intel Macs, the [official installer](https://github.com/ar4ft/agentgrep/blob/main/docs/installation.md) downloads the prebuilt executable without Rust or Homebrew:
+Agentgrep must support restricted editor protocol v1 and result schema 2 (available since 0.3.0). On Apple Silicon and Intel Macs, the [official installer](https://github.com/arafkt/agentgrep/blob/main/docs/installation.md) downloads the prebuilt executable without Rust or Homebrew:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ar4ft/agentgrep/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/arafkt/agentgrep/main/scripts/install.sh | sh
 . "$HOME/.agx/env"
 agx --version
 ```
@@ -19,7 +19,7 @@ The installer uses `~/.agx/bin/agx` and can update your shell profile. Ned also 
 Source installation remains supported:
 
 ```sh
-git clone https://github.com/ar4ft/agentgrep.git
+git clone https://github.com/arafkt/agentgrep.git
 cd agentgrep
 cargo install --path . --locked
 ```

@@ -45,9 +45,9 @@ For signed, notarized releases and automatic updates, follow [RELEASES.md](RELEA
 
 The script creates `target/release/bundle/osx/Ned.app`, plus ZIP and DMG packages in `target/ned-arm64/` or `target/ned-x86_64/`. It builds for the current Mac architecture. It uses ad-hoc signing; downloaded builds are not Apple-notarized. Use Finder's Open action or macOS Privacy & Security to approve a build you trust.
 
-The **Build Ned for Mac** workflow runs Linux source/privacy guards and Apple Silicon/Intel regression checks through **Validate Ned for Mac**. PRs stop after validation; branch pushes and manual development builds create packages concurrently with validation, then run actual-application startup privacy and performance checks. After validation and packaging pass on both architectures, `main` builds publish a [development prerelease](https://github.com/ar4ft/ned/releases) with DMG and ZIP installers for Apple Silicon and Intel, plus SHA-256 checksums. PRs and upstream review builds do not publish releases. Development prereleases are not Apple-notarized and do not enter the stable automatic-update feed. Cache restore/save are best effort and limited to eight minutes each. Kache compiler statistics and shared-test timings accompany runtime reports in the repository’s Actions tab; see [PERFORMANCE.md](PERFORMANCE.md) for cache limits and cold/warm build comparisons. No Apple credentials are needed for development builds.
+The **Build Ned for Mac** workflow runs Linux source/privacy guards and Apple Silicon/Intel regression checks through **Validate Ned for Mac**. PRs stop after validation; branch pushes and manual development builds create packages concurrently with validation, then run actual-application startup privacy and performance checks. After validation and packaging pass on both architectures, `main` builds publish a [development prerelease](https://github.com/arafkt/ned/releases) with DMG and ZIP installers for Apple Silicon and Intel, plus SHA-256 checksums. PRs and upstream review builds do not publish releases. Development prereleases are not Apple-notarized and do not enter the stable automatic-update feed. Cache restore/save are best effort and limited to eight minutes each. Kache compiler statistics and shared-test timings accompany runtime reports in the repository’s Actions tab; see [PERFORMANCE.md](PERFORMANCE.md) for cache limits and cold/warm build comparisons. No Apple credentials are needed for development builds.
 
-The [validated Mac build](https://github.com/ar4ft/ned/actions/runs/36767803640) passed the AI/telemetry checks and notebook tests and produced packages for both Apple Silicon and Intel. It predates the notebook search, output collapsing, and status improvements; use a successful later run for those changes. Nine standalone notebook preservation/recovery tests pass locally. Native runtime checks for the latest changes must pass in the new package run before treating those packages as validated.
+The [validated Mac build](https://github.com/arafkt/ned/actions/runs/36767803640) passed the AI/telemetry checks and notebook tests and produced packages for both Apple Silicon and Intel. It predates the notebook search, output collapsing, and status improvements; use a successful later run for those changes. Nine standalone notebook preservation/recovery tests pass locally. Native runtime checks for the latest changes must pass in the new package run before treating those packages as validated.
 
 ## Python and Jupyter
 
@@ -79,12 +79,12 @@ A weekly stable-update workflow opens draft PRs, reports conflicts and sensitive
 
 ## Repository
 
-The fork is published at [ar4ft/ned](https://github.com/ar4ft/ned). `main` is the default and maintained branch. The original source snapshot is upstream `decbf641b18f1982b3475c037e7c5c554471574f`; `UPSTREAM_REVISION` records the most recently reviewed upstream stable release.
+The fork is published at [arafkt/ned](https://github.com/arafkt/ned). `main` is the default and maintained branch. The original source snapshot is upstream `decbf641b18f1982b3475c037e7c5c554471574f`; `UPSTREAM_REVISION` records the most recently reviewed upstream stable release.
 
 Upstream updates always remain draft candidates until a human reviews their impact report and manually approves the exact commit, including clean merges. New upstream GitHub automation is held out, and behavior changes need explicit acceptance or removal. See [UPSTREAM_MAINTENANCE.md](UPSTREAM_MAINTENANCE.md) for the approval workflow and the repository rules needed to enforce the merge gate.
 
 ```sh
-git clone https://github.com/ar4ft/ned.git
+git clone https://github.com/arafkt/ned.git
 cd ned
 ./script/build-no-ai-mac
 ```
